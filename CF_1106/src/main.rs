@@ -24,6 +24,8 @@ fn take_string() -> Vec<char> {
 fn to_string(vec:Vec<char>) -> String{return vec.iter().collect::<String>();}
 
 fn solve() {
+    let n = take_int();
+
 }
 
 
