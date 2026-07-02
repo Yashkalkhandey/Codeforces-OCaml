@@ -1,0 +1,5 @@
+* What is this
+- An Challange I set up for mysefl to solve every problem of codeforces
+* What are the languages used
+** Rust
+** Cpp
