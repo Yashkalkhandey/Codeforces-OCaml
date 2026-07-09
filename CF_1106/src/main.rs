@@ -23,9 +23,23 @@ fn take_string() -> Vec<char> {
 }
 fn to_string(vec:Vec<char>) -> String{return vec.iter().collect::<String>();}
 
+
 fn solve() {
     let n = take_int();
-
+    let mut treee = vec![Vec::<usize>::new(); n+1];
+    let p_input = take_vector();
+    for i in 2..=n{
+        let p = p_input[i-2];
+        treee[p].push(i);
+        treee[i].push(p);
+    }
+    for i in 1..=n{
+        print!("{} : " , i );
+        for &u in &treee[i]{
+          print!("{} ", u);
+        }
+        println!();
+    }
 }
 
 

@@ -1,0 +1,179 @@
+* Problem A Another Puzzle From Papyrus
+
+** Solutions
+- we sort both the arrays
+- see if difference between any one is -ve then -1
+- if not we will make two
+*** Case 1
+- where we will do difference between elements before sorting
+- if none of the difference if -ve we will just sum the difference and output it
+*** Case 2
+- if any of the difference if negative
+- then using the sorted array we will sum all the difference
+- And we will add C in the sum and that will be our Answer
+** Code
+*** CPP
+#+BEGIN_SRC c++
+#include <bits/stdc++.h>
+using namespace std;
+/*-------------------------------------------------------------------------------------------*/
+#define ll long long
+#define endl "\n"
+#define fo for (int i = 0; i < n; i++)
+#define pb push_back
+#define vll vector<ll>
+#define vi vector<int>
+#define pll pair<ll, ll>
+#define all(x) (x).begin(), (x).end()
+#define fast_io                                                                \
+  ios_base::sync_with_stdio(false);                                            \
+  cin.tie(NULL);
+#ifndef ONLINE_JUDGE
+#define debugMode()                                                            \
+  freopen("input.txt", "r", stdin);                                            \
+  freopen("output.txt", "w", stdout);
+#else
+#define debugMode()
+#endif
+
+/*-------------------------------------------------------------------------------------------*/
+
+void solve() {
+  ll n, c;
+  cin >> n >> c;
+  vll a(n), b(n);
+  for (auto &x : a)
+    cin >> x;
+  for (auto &x : b)
+    cin >> x;
+  // inputs
+  ll cases = 0;
+  ll case1 = 0;
+  ll case2 = 0;
+  for (int i = 0; i < n; i++) {
+    ll temp = a[i] - b[i];
+    if (temp != abs(temp)) {
+      cases = 2;
+      break;
+    } else {
+      case1 += temp;
+      cases = 1;
+    }
+  }
+  sort(all(a));
+  sort(all(b));
+  bool ans = false;
+  for (int i = 0; i < n; i++) {
+    ll temp = a[i] - b[i];
+    case2 += temp;
+    if (abs(temp) != temp) {
+      ans = true;
+      break;
+    }
+  }
+
+  if (ans == true)
+    cout << -1 << endl;
+  else {
+    if (cases == 1) {
+      cout << case1 << endl;
+    } else {
+      cout << case2+c << endl;
+    }
+  }
+}
+
+int main() {
+  debugMode();
+  fast_io;
+  int t = 1;
+  cin >> t;
+  while (t--) {
+    solve();
+  }
+  return 0;
+}
+
+#+END_SRC
+*** Rust
+#+BEGIN_SRC rust
+#![allow(unused)]
+use std::io::stdin;
+
+fn take_int() -> i64 {
+    let mut input = String::new();
+    stdin().read_line(&mut input).unwrap();
+    return input.trim().parse().unwrap();
+}
+
+fn take_vector() -> Vec<i64> {
+    let mut input = String::new();
+    stdin().read_line(&mut input).unwrap();
+    let arr: Vec<i64> = input
+        .trim()
+        .split_whitespace()
+        .map(|x| x.parse().unwrap())
+        .collect();
+    return arr;
+}
+
+fn take_string() -> Vec<char> {
+    let mut input = String::new();
+    stdin().read_line(&mut input).unwrap();
+    let vec: Vec<char> = input.trim().chars().collect();
+    return vec;
+}
+fn to_string(vec: Vec<char>) -> String {
+    return vec.iter().collect::<String>();
+}
+
+fn solve() {
+    let n_c = take_vector();
+    let n = n_c[0];
+    let c = n_c[1];
+    let mut a = take_vector();
+    let mut b = take_vector();
+    let mut cases = 0;
+    let mut case1 = 0;
+    let mut case2 = 0;
+    for i in 0..a.len()  {
+        let mut temp = a[i] - b[i];
+        if (temp != temp.abs()) {
+            cases = 2;
+            break;
+        } else {
+            case1 += temp;
+            cases = 1;
+        }
+    }
+    b.sort();
+    a.sort();
+    let mut ans = false;
+    for i in 0..a.len() {
+        let mut temp = a[i] - b[i];
+        case2 += temp;
+        if (temp != temp.abs()) {
+            ans = true;
+            break;
+        }
+    }
+    let noans = -1;
+    if (ans == true) {
+        println!("{}", noans);
+    } else {
+        if (cases == 1) {
+            println!("{}", case1);
+        } else {
+            println!("{}", case2 + c);
+        }
+    }
+}
+
+pub fn main() {
+    let t = take_int();
+    for _ in 0..t {
+        solve();
+    }
+}
+
+#+END_SRC
